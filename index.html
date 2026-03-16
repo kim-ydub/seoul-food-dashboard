@@ -7,142 +7,231 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #1a1d27;
-      --card2: #21253a;
-      --border: #2a2f45;
-      --accent: #4f8ef7;
-      --accent2: #f7934f;
-      --accent3: #4ff7b3;
-      --accent4: #f74f7c;
-      --text: #e8ecf4;
-      --muted: #8b92a8;
-      --shadow: 0 4px 24px rgba(0,0,0,0.5);
+      --green-1: #1e261b;
+      --green-2: #3a5630;
+      --green-3: #587638;
+      --green-4: #95a961;
+      --green-5: #edf3a9;
+
+      --neutral-900: #1a1a18;
+      --neutral-700: #3d3d38;
+      --neutral-500: #6b6b62;
+      --neutral-300: #c4c4b8;
+      --neutral-100: #f2f2ed;
+      --neutral-0:   #ffffff;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif;
+      background: var(--neutral-100);
+      color: var(--neutral-900);
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
       min-height: 100vh;
+      font-size: 0.875rem;
+      line-height: 1.6;
     }
+
+    /* ─── Header ─── */
     header {
-      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 28px 40px 24px;
+      background: var(--green-1);
+      color: var(--green-5);
+      padding: 20px 32px;
       position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(10px);
     }
     header h1 {
-      font-size: 22px; font-weight: 700; letter-spacing: -0.5px;
-      background: linear-gradient(90deg, #4f8ef7, #4ff7b3);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--green-5);
+      line-height: 1.3;
     }
-    header p { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .container { max-width: 1400px; margin: 0 auto; padding: 32px 40px 60px; }
+    header p {
+      font-size: 0.78rem;
+      color: var(--green-5);
+      opacity: 0.65;
+      margin-top: 4px;
+    }
+
+    /* ─── Container ─── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-4) var(--space-12);
+    }
 
     /* ─── KPI Cards ─── */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 16px; margin-bottom: 32px;
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
     }
     .kpi {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 18px;
+      background: var(--neutral-100);
+      border: 1px solid var(--neutral-300);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
       position: relative; overflow: hidden;
-      transition: transform .2s, box-shadow .2s;
+      transition: box-shadow 0.15s;
     }
-    .kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .kpi:hover {
+      box-shadow: 0 2px 8px rgba(30, 38, 27, 0.15);
+    }
     .kpi::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
     }
-    .kpi:nth-child(1)::before { background: var(--accent); }
-    .kpi:nth-child(2)::before { background: var(--accent4); }
-    .kpi:nth-child(3)::before { background: var(--accent3); }
-    .kpi:nth-child(4)::before { background: var(--accent2); }
-    .kpi:nth-child(5)::before { background: #b44ff7; }
-    .kpi:nth-child(6)::before { background: #f7d74f; }
-    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
-    .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .kpi:nth-child(1)::before { background: var(--green-2); }
+    .kpi:nth-child(2)::before { background: var(--green-3); }
+    .kpi:nth-child(3)::before { background: var(--green-4); }
+    .kpi:nth-child(4)::before { background: var(--green-2); }
+    .kpi:nth-child(5)::before { background: var(--green-3); }
+    .kpi:nth-child(6)::before { background: var(--green-4); }
+    .kpi-label {
+      font-size: 0.72rem;
+      color: var(--neutral-500);
+      margin-bottom: var(--space-2);
+      line-height: 1;
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--green-3);
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--neutral-500);
+      margin-top: 6px;
+    }
 
     /* ─── Charts Grid ─── */
     .charts-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-bottom: 20px;
+      gap: 18px;
+      margin-bottom: 18px;
     }
     .chart-full { grid-column: 1 / -1; }
+
+    /* ─── Card ─── */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 28px;
-      box-shadow: var(--shadow);
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-300);
+      border-radius: 12px;
+      padding: var(--space-5) var(--space-6);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
     }
     .card-title {
-      font-size: 14px; font-weight: 700; color: var(--text);
-      margin-bottom: 4px; letter-spacing: -0.3px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--neutral-900);
+      margin-bottom: 2px;
+      line-height: 1.3;
     }
-    .card-sub { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .card-sub {
+      font-size: 0.75rem;
+      color: var(--neutral-500);
+      margin-bottom: var(--space-5);
+    }
     canvas { max-height: 340px; }
+
+    /* ─── Tabs (pill ghost) ─── */
+    .tab-bar { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
+    .tab-btn {
+      background: var(--neutral-0);
+      color: var(--neutral-700);
+      border: 1px solid var(--neutral-300);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.75rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+      line-height: 1;
+    }
+    .tab-btn.active {
+      background: var(--green-2);
+      color: var(--neutral-0);
+      border-color: var(--green-2);
+      font-weight: 600;
+    }
+    .tab-btn:hover:not(.active) {
+      background: var(--green-5);
+      border-color: var(--green-4);
+      color: var(--green-1);
+    }
 
     /* ─── Heatmap ─── */
     .heatmap-wrap { overflow-x: auto; margin-top: 4px; }
     .heatmap-table {
-      border-collapse: collapse; width: 100%; font-size: 11px;
+      border-collapse: collapse; width: 100%;
+      font-size: 0.75rem;
     }
     .heatmap-table th {
-      padding: 6px 10px; color: var(--muted); font-weight: 600;
-      white-space: nowrap; border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      color: var(--neutral-700);
+      font-weight: 600;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--neutral-300);
+      background: var(--neutral-100);
     }
     .heatmap-table td {
       padding: 7px 6px; text-align: center; border-radius: 4px;
-      font-size: 11px; font-weight: 600; transition: transform .15s;
+      font-size: 0.688rem; font-weight: 600; transition: transform .15s;
       cursor: default;
+      border-bottom: 1px solid var(--neutral-100);
     }
     .heatmap-table td:hover { transform: scale(1.15); z-index: 10; position: relative; }
     .heatmap-table .row-label {
-      text-align: left; padding-left: 4px; color: var(--muted);
-      font-size: 11px; font-weight: 600; white-space: nowrap;
+      text-align: left; padding-left: 4px; color: var(--neutral-700);
+      font-size: 0.75rem; font-weight: 600; white-space: nowrap;
     }
 
-    /* ─── District Bar ─── */
+    /* ─── Bar height ─── */
     .bar-h-wrap canvas { max-height: 500px; }
-
-    /* ─── Trend ─── */
     .trend-wrap canvas { max-height: 280px; }
+
+    /* ─── Legend row ─── */
+    .legend-row {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; color: var(--neutral-500); margin-top: 8px;
+    }
 
     /* ─── Footer ─── */
     footer {
-      text-align: center; color: var(--muted); font-size: 11px;
-      padding: 20px; border-top: 1px solid var(--border);
-      margin-top: 40px;
+      text-align: center;
+      color: var(--neutral-500);
+      font-size: 0.688rem;
+      padding: var(--space-5);
+      border-top: 1px solid var(--neutral-300);
+      margin-top: var(--space-8);
     }
 
-    /* ─── Tabs ─── */
-    .tab-bar { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab-btn {
-      padding: 7px 16px; border-radius: 8px; border: 1px solid var(--border);
-      background: transparent; color: var(--muted); font-size: 12px;
-      cursor: pointer; transition: all .2s; font-family: inherit;
+    /* ─── Mobile ─── */
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .charts-grid { grid-template-columns: 1fr; }
+      .container { padding: var(--space-4); }
+      header { padding: 16px var(--space-4); }
     }
-    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-    .tab-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
-
-    /* ─── Tooltip ─── */
-    .legend-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 8px; }
-    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>🍽 서울시 일반음식점 인허가 생존기간 분석</h1>
+  <h1>서울시 일반음식점 인허가 생존기간 분석</h1>
   <p>출처: 서울시 일반음식점 인허가 정보 · 분석 기준: 폐업 업체 (인허가일자 → 폐업일자) · 데이터 갱신: 2024년</p>
 </header>
 
@@ -152,32 +241,32 @@
   <div class="kpi-grid">
     <div class="kpi">
       <div class="kpi-label">전체 업체</div>
-      <div class="kpi-value" style="color:#4f8ef7">531,072</div>
+      <div class="kpi-value">531,072</div>
       <div class="kpi-sub">누적 인허가 건수</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">폐업 업체</div>
-      <div class="kpi-value" style="color:#f74f7c">410,262</div>
+      <div class="kpi-value">410,262</div>
       <div class="kpi-sub">폐업률 77.3%</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">현재 영업중</div>
-      <div class="kpi-value" style="color:#4ff7b3">120,810</div>
+      <div class="kpi-value">120,810</div>
       <div class="kpi-sub">생존율 22.7%</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">평균 생존기간</div>
-      <div class="kpi-value" style="color:#f7934f">6.37년</div>
+      <div class="kpi-value">6.37년</div>
       <div class="kpi-sub">폐업 업체 기준</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">분석 대상 구</div>
-      <div class="kpi-value" style="color:#b44ff7">25개</div>
+      <div class="kpi-value">25개</div>
       <div class="kpi-sub">서울시 전체 자치구</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">분석 업종</div>
-      <div class="kpi-value" style="color:#f7d74f">23개</div>
+      <div class="kpi-value">23개</div>
       <div class="kpi-sub">100건 이상 업종 기준</div>
     </div>
   </div>
@@ -263,18 +352,20 @@ const DATA = {
 };
 
 // ─────────────────────────────────────────
-// THEME HELPERS
+// CHART DEFAULTS
 // ─────────────────────────────────────────
-Chart.defaults.color = '#8b92a8';
-Chart.defaults.borderColor = '#2a2f45';
-Chart.defaults.font.family = "'Apple SD Gothic Neo','Noto Sans KR','Segoe UI',sans-serif";
+Chart.defaults.color = '#6b6b62';
+Chart.defaults.borderColor = '#c4c4b8';
+Chart.defaults.font.family = "'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif";
 
-function makeGradient(ctx, color1, color2) {
-  const g = ctx.createLinearGradient(0, 0, 0, 400);
-  g.addColorStop(0, color1);
-  g.addColorStop(1, color2);
-  return g;
-}
+// Brand green palette
+const GREEN = {
+  1: '#1e261b',
+  2: '#3a5630',
+  3: '#587638',
+  4: '#95a961',
+  5: '#edf3a9'
+};
 
 // ─────────────────────────────────────────
 // 1. BUSINESS TYPE CHART
@@ -289,17 +380,17 @@ function buildTypeChart(mode) {
   const d = DATA.by_type;
   const isCount = mode === 'count';
 
-  // Sort descending
   const indices = d.labels.map((_, i) => i).sort((a, b) => d[mode][b] - d[mode][a]);
   const labels = indices.map(i => d.labels[i]);
   const vals = indices.map(i => d[mode][i]);
 
-  const colors = vals.map((v, i) => {
-    const t = i / (vals.length - 1);
-    const r = Math.round(79 + (247 - 79) * t);
-    const g = Math.round(142 + (79 - 142) * t);
-    const b = Math.round(247 + (79 - 247) * t);
-    return `rgba(${r},${g},${b},0.85)`;
+  // Green gradient: green-2 (top) → green-4 (bottom)
+  const colors = vals.map((_, i) => {
+    const t = i / Math.max(vals.length - 1, 1);
+    const r = Math.round(58  + (149 - 58)  * t);
+    const g = Math.round(86  + (169 - 86)  * t);
+    const b = Math.round(48  + (97  - 48)  * t);
+    return `rgba(${r},${g},${b},0.88)`;
   });
 
   typeChartInstance = new Chart(ctx, {
@@ -309,13 +400,14 @@ function buildTypeChart(mode) {
       datasets: [{
         data: vals,
         backgroundColor: colors,
-        borderRadius: 6,
+        borderRadius: 5,
         borderSkipped: false,
       }]
     },
     options: {
       indexAxis: 'y',
       responsive: true,
+      maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -328,8 +420,8 @@ function buildTypeChart(mode) {
       },
       scales: {
         x: {
-          grid: { color: '#2a2f45' },
-          ticks: { callback: v => isCount ? v.toLocaleString() : v + '년' }
+          grid: { color: '#f2f2ed' },
+          ticks: { font: { size: 10 }, callback: v => isCount ? v.toLocaleString() : v + '년' }
         },
         y: { grid: { display: false }, ticks: { font: { size: 11 } } }
       }
@@ -350,7 +442,10 @@ function switchTypeChart(mode, btn) {
 function buildDistrictChart() {
   const ctx = document.getElementById('districtChart').getContext('2d');
   const d = DATA.by_district;
-  const gradient = makeGradient(ctx, 'rgba(79,247,179,0.9)', 'rgba(79,142,247,0.7)');
+
+  const gradient = ctx.createLinearGradient(0, 0, 0, 500);
+  gradient.addColorStop(0, 'rgba(58, 86, 48, 0.9)');   // green-2
+  gradient.addColorStop(1, 'rgba(149, 169, 97, 0.75)'); // green-4
 
   new Chart(ctx, {
     type: 'bar',
@@ -366,6 +461,7 @@ function buildDistrictChart() {
     options: {
       indexAxis: 'y',
       responsive: true,
+      maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -376,8 +472,8 @@ function buildDistrictChart() {
       },
       scales: {
         x: {
-          grid: { color: '#2a2f45' },
-          ticks: { callback: v => v + '년' },
+          grid: { color: '#f2f2ed' },
+          ticks: { font: { size: 10 }, callback: v => v + '년' },
           min: 4
         },
         y: { grid: { display: false }, ticks: { font: { size: 11 } } }
@@ -394,8 +490,8 @@ function buildTrendChart() {
   const d = DATA.yearly;
 
   const grad1 = ctx.createLinearGradient(0, 0, 0, 280);
-  grad1.addColorStop(0, 'rgba(79,142,247,0.3)');
-  grad1.addColorStop(1, 'rgba(79,142,247,0.01)');
+  grad1.addColorStop(0, 'rgba(88, 118, 56, 0.25)');
+  grad1.addColorStop(1, 'rgba(88, 118, 56, 0.01)');
 
   new Chart(ctx, {
     type: 'line',
@@ -408,7 +504,7 @@ function buildTrendChart() {
           yAxisID: 'y1',
           fill: true,
           backgroundColor: grad1,
-          borderColor: '#4f8ef7',
+          borderColor: GREEN[3],
           borderWidth: 2,
           pointRadius: 2,
           tension: 0.4
@@ -418,20 +514,22 @@ function buildTrendChart() {
           data: d.avg,
           yAxisID: 'y2',
           fill: false,
-          borderColor: '#f7934f',
+          borderColor: GREEN[4],
           borderWidth: 2.5,
           pointRadius: 3,
-          pointBackgroundColor: '#f7934f',
+          pointBackgroundColor: GREEN[4],
           tension: 0.4
         }
       ]
     },
     options: {
       responsive: true,
+      maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: {
-          labels: { boxWidth: 12, font: { size: 12 } }
+          position: 'bottom',
+          labels: { boxWidth: 12, font: { size: 11 }, padding: 16 }
         },
         tooltip: {
           callbacks: {
@@ -443,18 +541,18 @@ function buildTrendChart() {
         }
       },
       scales: {
-        x: { grid: { color: '#2a2f45' } },
+        x: { grid: { color: '#f2f2ed' }, ticks: { font: { size: 10 } } },
         y1: {
           position: 'left',
-          grid: { color: '#2a2f45' },
-          ticks: { callback: v => v.toLocaleString() },
-          title: { display: true, text: '폐업 업체수', color: '#4f8ef7', font: { size: 11 } }
+          grid: { color: '#f2f2ed' },
+          ticks: { font: { size: 10 }, callback: v => v.toLocaleString() },
+          title: { display: true, text: '폐업 업체수', color: GREEN[3], font: { size: 11 } }
         },
         y2: {
           position: 'right',
           grid: { drawOnChartArea: false },
-          ticks: { callback: v => v + '년' },
-          title: { display: true, text: '평균 생존기간', color: '#f7934f', font: { size: 11 } }
+          ticks: { font: { size: 10 }, callback: v => v + '년' },
+          title: { display: true, text: '평균 생존기간', color: GREEN[4], font: { size: 11 } }
         }
       }
     }
@@ -468,25 +566,35 @@ function buildHeatmap() {
   const wrap = document.getElementById('heatmapWrap');
   const { types, districts, values } = DATA.heatmap;
 
-  // Find global min/max (excluding null, excluding extreme outliers)
   let allVals = [];
   types.forEach(t => districts.forEach((d, i) => {
     const v = values[t][i];
-    if (v !== null && v < 20) allVals.push(v); // cap at 20 for coloring
+    if (v !== null && v < 20) allVals.push(v);
   }));
   const minV = Math.min(...allVals);
   const maxV = Math.max(...allVals);
 
-  function hslForVal(v) {
-    if (v === null) return { bg: '#1e2235', text: '#444' };
+  // Green palette: green-5 (light/short) → green-1 (dark/long)
+  function colorForVal(v) {
+    if (v === null) return { bg: '#f2f2ed', text: '#c4c4b8' };
     const capped = Math.min(v, 20);
     const t = (capped - minV) / (maxV - minV);
-    // blue(low) -> teal -> green(high)
-    const h = Math.round(220 - t * 150); // 220=blue, 70=yellow-green
-    const s = 70;
-    const l = Math.round(20 + t * 30);
-    const textL = l > 35 ? 90 : 70;
-    return { bg: `hsl(${h},${s}%,${l}%)`, text: `hsl(${h},20%,${textL}%)` };
+    // Interpolate: green-5 #edf3a9 (t=0) → green-3 #587638 (t=0.5) → green-1 #1e261b (t=1)
+    let r, g, b;
+    if (t < 0.5) {
+      const s = t * 2;
+      r = Math.round(237 + (88  - 237) * s);
+      g = Math.round(243 + (118 - 243) * s);
+      b = Math.round(169 + (56  - 169) * s);
+    } else {
+      const s = (t - 0.5) * 2;
+      r = Math.round(88  + (30  - 88)  * s);
+      g = Math.round(118 + (38  - 118) * s);
+      b = Math.round(56  + (27  - 56)  * s);
+    }
+    const brightness = 0.299 * r + 0.587 * g + 0.114 * b;
+    const text = brightness > 140 ? '#1a1a18' : '#edf3a9';
+    return { bg: `rgb(${r},${g},${b})`, text };
   }
 
   let html = '<table class="heatmap-table"><thead><tr><th></th>';
@@ -497,7 +605,7 @@ function buildHeatmap() {
     html += `<tr><td class="row-label">${type}</td>`;
     districts.forEach((dist, i) => {
       const v = values[type][i];
-      const { bg, text } = hslForVal(v);
+      const { bg, text } = colorForVal(v);
       const display = v !== null ? v.toFixed(1) : '-';
       html += `<td style="background:${bg};color:${text}" title="${type} × ${dist}: ${display}년">${display}</td>`;
     });
@@ -509,16 +617,26 @@ function buildHeatmap() {
   // Legend
   html += `
   <div class="legend-row" style="margin-top:16px;justify-content:flex-end">
-    <span style="font-size:11px;color:var(--muted);margin-right:8px">생존기간:</span>
+    <span style="margin-right:8px">생존기간:</span>
     <div style="display:flex;align-items:center;gap:2px">`;
   for (let i = 0; i <= 10; i++) {
     const t = i / 10;
-    const h = Math.round(220 - t * 150);
-    const l = Math.round(20 + t * 30);
-    html += `<div style="width:20px;height:12px;border-radius:2px;background:hsl(${h},70%,${l}%)"></div>`;
+    let r, g, b;
+    if (t < 0.5) {
+      const s = t * 2;
+      r = Math.round(237 + (88  - 237) * s);
+      g = Math.round(243 + (118 - 243) * s);
+      b = Math.round(169 + (56  - 169) * s);
+    } else {
+      const s = (t - 0.5) * 2;
+      r = Math.round(88  + (30  - 88)  * s);
+      g = Math.round(118 + (38  - 118) * s);
+      b = Math.round(56  + (27  - 56)  * s);
+    }
+    html += `<div style="width:20px;height:12px;border-radius:2px;background:rgb(${r},${g},${b})"></div>`;
   }
   html += `</div>
-    <span style="font-size:11px;color:var(--muted);margin-left:8px">짧다 → 길다</span>
+    <span style="margin-left:8px">짧다 → 길다</span>
   </div>`;
 
   wrap.innerHTML = html;
